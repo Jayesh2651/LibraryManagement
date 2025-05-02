@@ -22,6 +22,8 @@ export const categories: Category[] = [
   { id: 'romance', name: 'Romance' },
   { id: 'sci-fi', name: 'Science Fiction' },
   { id: 'poetry', name: 'Poetry' },
+  { id: 'course-reserve', name: 'Course Reserve' },
+  { id: 'reference', name: 'Reference' },
 ];
 
 export const books: Book[] = [
@@ -126,15 +128,21 @@ export const users: User[] = [
     id: '1',
     name: 'John Doe',
     email: 'john@example.com',
-    role: 'member',
+    role: 'student',
     borrowedBooks: ['6'],
+    studentId: '20230001',
+    department: 'Computer Science',
+    borrowLimit: 5
   },
   {
     id: '2',
     name: 'Jane Smith',
     email: 'jane@example.com',
-    role: 'member',
+    role: 'student',
     borrowedBooks: ['3'],
+    studentId: '20230002',
+    department: 'Literature',
+    borrowLimit: 5
   },
   {
     id: '3',
@@ -143,4 +151,22 @@ export const users: User[] = [
     role: 'admin',
     borrowedBooks: [],
   },
+  {
+    id: '4',
+    name: 'Prof. Robert Johnson',
+    email: 'robert@example.edu',
+    role: 'faculty',
+    borrowedBooks: [],
+    studentId: 'FAC10045',
+    department: 'Physics',
+    borrowLimit: 10
+  },
+  {
+    id: '5',
+    name: 'Sarah Williams',
+    email: 'sarah@example.com',
+    role: 'librarian',
+    borrowedBooks: [],
+  }
 ];
+

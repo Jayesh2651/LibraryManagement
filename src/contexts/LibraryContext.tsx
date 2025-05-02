@@ -24,6 +24,7 @@ interface LibraryContextType {
   returnBook: (bookId: string) => void;
   getBookById: (id: string) => Book | undefined;
   getUserById: (id: string) => User | undefined;
+  getUserByStudentId: (studentId: string) => User | undefined;
 }
 
 const LibraryContext = createContext<LibraryContextType | undefined>(undefined);
@@ -54,6 +55,10 @@ export const LibraryProvider = ({ children }: LibraryProviderProps) => {
 
   // Get a user by ID
   const getUserById = (id: string) => users.find(user => user.id === id);
+  
+  // Get a user by student ID
+  const getUserByStudentId = (studentId: string) => 
+    users.find(user => user.studentId === studentId);
 
   // Filter and sort books based on current criteria
   const filteredBooks = books
@@ -114,9 +119,31 @@ export const LibraryProvider = ({ children }: LibraryProviderProps) => {
 
   // Borrow a book
   const borrowBook = (bookId: string, userId: string) => {
+    const user = getUserById(userId);
+    const book = getBookById(bookId);
+    
+    if (!user || !book) {
+      toast.error('Book or user not found');
+      return;
+    }
+    
+    // Check if user has reached borrowing limit
+    if (user.borrowLimit !== undefined && user.borrowedBooks.length >= user.borrowLimit) {
+      toast.error(`${user.name} has reached their borrowing limit (${user.borrowLimit} books)`);
+      return;
+    }
+    
     const today = new Date();
     const dueDate = new Date(today);
-    dueDate.setDate(today.getDate() + 14); // Due in 14 days
+    
+    // Set due date based on user role
+    if (user.role === 'faculty') {
+      dueDate.setDate(today.getDate() + 30); // 30 days for faculty
+    } else if (user.role === 'student') {
+      dueDate.setDate(today.getDate() + 14); // 14 days for students
+    } else {
+      dueDate.setDate(today.getDate() + 21); // 21 days for others
+    }
     
     // Update book
     setBooks(books.map(book => 
@@ -137,7 +164,7 @@ export const LibraryProvider = ({ children }: LibraryProviderProps) => {
         : user
     ));
     
-    toast.success('Book borrowed successfully');
+    toast.success(`Book borrowed successfully. Due: ${dueDate.toLocaleDateString()}`);
   };
 
   // Return a book
@@ -191,6 +218,7 @@ export const LibraryProvider = ({ children }: LibraryProviderProps) => {
         returnBook,
         getBookById,
         getUserById,
+        getUserByStudentId,
       }}
     >
       {children}

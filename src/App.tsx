@@ -13,6 +13,7 @@ import BookDetails from "@/components/BookDetails";
 import AddBookPage from "@/pages/AddBookPage";
 import EditBookPage from "@/pages/EditBookPage";
 import ManagePage from "@/pages/ManagePage";
+import CourseReservesPage from "@/pages/CourseReservesPage";
 import NotFound from "@/pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -34,19 +35,20 @@ const App = () => (
                 <Route path="/add-book" element={<AddBookPage />} />
                 <Route path="/edit-book/:id" element={<EditBookPage />} />
                 <Route path="/manage" element={<ManagePage />} />
+                <Route path="/course-reserves" element={<CourseReservesPage />} />
                 <Route path="*" element={<NotFound />} />
               </Routes>
             </main>
             <footer className="py-6 border-t">
               <div className="container mx-auto px-4 text-center text-sm text-muted-foreground">
-                &copy; {new Date().getFullYear()} Library Management System
+                &copy; {new Date().getFullYear()} College Library Management System
               </div>
-            </footer>
-          </div>
-        </BrowserRouter>
-      </TooltipProvider>
-    </LibraryProvider>
-  </QueryClientProvider>
-);
+            </div>
+          </BrowserRouter>
+        </TooltipProvider>
+      </LibraryProvider>
+    </QueryClientProvider>
+  );
+};
 
 export default App;

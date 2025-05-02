@@ -21,8 +21,11 @@ export interface User {
   id: string;
   name: string;
   email: string;
-  role: 'member' | 'librarian' | 'admin';
+  role: 'student' | 'faculty' | 'librarian' | 'admin';
   borrowedBooks: string[];
+  studentId?: string;
+  department?: string;
+  borrowLimit?: number;
 }
 
 export interface Category {
@@ -32,3 +35,4 @@ export interface Category {
 
 export type SortOption = 'title' | 'author' | 'publishedDate' | 'popularity';
 export type FilterOption = 'all' | 'available' | 'borrowed';
+

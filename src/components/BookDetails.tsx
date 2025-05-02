@@ -7,6 +7,7 @@ import { Badge } from '@/components/ui/badge';
 import { Card } from '@/components/ui/card';
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { ArrowLeft, Edit, BookOpen, Calendar, Hash, Bookmark, Building, Globe } from 'lucide-react';
+import StudentIdInput from './StudentIdInput';
 
 const BookDetails = () => {
   const { id } = useParams<{ id: string }>();
@@ -41,8 +42,8 @@ const BookDetails = () => {
     setConfirmingAction(true);
   };
   
-  const confirmBorrow = () => {
-    borrowBook(book.id, users[0].id); // For demo purposes, use first user
+  const confirmBorrow = (userId: string) => {
+    borrowBook(book.id, userId);
     setConfirmingAction(false);
   };
   
@@ -204,18 +205,27 @@ const BookDetails = () => {
             </DialogTitle>
             <DialogDescription>
               {actionType === 'borrow'
-                ? `Do you want to borrow "${book.title}"?`
+                ? `Enter student ID to borrow "${book.title}"`
                 : `Do you want to return "${book.title}"?`}
             </DialogDescription>
           </DialogHeader>
-          <DialogFooter>
-            <Button variant="outline" onClick={() => setConfirmingAction(false)}>
-              Cancel
-            </Button>
-            <Button onClick={actionType === 'borrow' ? confirmBorrow : confirmReturn}>
-              Confirm
-            </Button>
-          </DialogFooter>
+          
+          {actionType === 'borrow' ? (
+            <StudentIdInput 
+              bookId={book.id} 
+              onBorrow={confirmBorrow} 
+              onCancel={() => setConfirmingAction(false)}
+            />
+          ) : (
+            <DialogFooter>
+              <Button variant="outline" onClick={() => setConfirmingAction(false)}>
+                Cancel
+              </Button>
+              <Button onClick={confirmReturn}>
+                Confirm Return
+              </Button>
+            </DialogFooter>
+          )}
         </DialogContent>
       </Dialog>
     </div>
