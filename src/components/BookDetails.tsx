@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { useLibrary } from '@/contexts/LibraryContext';
@@ -19,6 +18,11 @@ const BookDetails = () => {
   const [actionType, setActionType] = useState<'borrow' | 'return'>('borrow');
   
   const book = getBookById(id || '');
+  
+  // Find borrower details if the book is borrowed
+  const borrower = book && !book.available && book.borrowerId 
+    ? users.find(u => u.id === book.borrowerId)
+    : undefined;
   
   if (!book) {
     return (
@@ -168,9 +172,18 @@ const BookDetails = () => {
           
           {!book.available && book.dueDate && (
             <div className="p-4 bg-muted rounded-md">
-              <p className="text-sm">
+              <p className="text-sm font-medium mb-1">
                 This book is currently checked out and due back by <span className="font-semibold">{new Date(book.dueDate).toLocaleDateString()}</span>.
               </p>
+              
+              {borrower && (
+                <div className="text-sm">
+                  <p>Borrower: {borrower.name}</p>
+                  {book.borrowerCardId && (
+                    <p className="text-muted-foreground">ID Card: {book.borrowerCardId}</p>
+                  )}
+                </div>
+              )}
             </div>
           )}
         </div>
@@ -205,7 +218,7 @@ const BookDetails = () => {
             </DialogTitle>
             <DialogDescription>
               {actionType === 'borrow'
-                ? `Enter student ID to borrow "${book.title}"`
+                ? `Enter student ID or scan ID card to borrow "${book.title}"`
                 : `Do you want to return "${book.title}"?`}
             </DialogDescription>
           </DialogHeader>

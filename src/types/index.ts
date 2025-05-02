@@ -15,6 +15,8 @@ export interface Book {
   location: string;
   dueDate?: string;
   borrowerId?: string;
+  // Add borrower ID card number
+  borrowerCardId?: string;
 }
 
 export interface User {
@@ -24,6 +26,8 @@ export interface User {
   role: 'student' | 'faculty' | 'librarian' | 'admin';
   borrowedBooks: string[];
   studentId?: string;
+  // Add card ID field
+  cardId?: string;
   department?: string;
   borrowLimit?: number;
 }

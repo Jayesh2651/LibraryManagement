@@ -1,4 +1,3 @@
-
 import React, { createContext, useContext, useState, ReactNode } from 'react';
 import { Book, Category, User, FilterOption, SortOption } from '../types';
 import { books as initialBooks, categories as initialCategories, users as initialUsers } from '../data/mockData';
@@ -25,6 +24,7 @@ interface LibraryContextType {
   getBookById: (id: string) => Book | undefined;
   getUserById: (id: string) => User | undefined;
   getUserByStudentId: (studentId: string) => User | undefined;
+  getUserByCardId: (cardId: string) => User | undefined;
 }
 
 const LibraryContext = createContext<LibraryContextType | undefined>(undefined);
@@ -59,6 +59,10 @@ export const LibraryProvider = ({ children }: LibraryProviderProps) => {
   // Get a user by student ID
   const getUserByStudentId = (studentId: string) => 
     users.find(user => user.studentId === studentId);
+    
+  // Get a user by card ID
+  const getUserByCardId = (cardId: string) => 
+    users.find(user => user.cardId === cardId);
 
   // Filter and sort books based on current criteria
   const filteredBooks = books
@@ -151,7 +155,8 @@ export const LibraryProvider = ({ children }: LibraryProviderProps) => {
         ? { 
             ...book, 
             available: false, 
-            borrowerId: userId, 
+            borrowerId: userId,
+            borrowerCardId: user.cardId, // Store card ID with the book
             dueDate: dueDate.toISOString().split('T')[0]
           } 
         : book
@@ -179,6 +184,7 @@ export const LibraryProvider = ({ children }: LibraryProviderProps) => {
             ...book, 
             available: true, 
             borrowerId: undefined, 
+            borrowerCardId: undefined, // Clear the card ID
             dueDate: undefined
           } 
         : book
@@ -219,6 +225,7 @@ export const LibraryProvider = ({ children }: LibraryProviderProps) => {
         getBookById,
         getUserById,
         getUserByStudentId,
+        getUserByCardId,
       }}
     >
       {children}

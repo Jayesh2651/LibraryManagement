@@ -1,4 +1,3 @@
-
 import { Link } from 'react-router-dom';
 import { useLibrary } from '@/contexts/LibraryContext';
 import { Button } from '@/components/ui/button';
@@ -142,6 +141,7 @@ const ManagePage = () => {
                       <TableHead>Name</TableHead>
                       <TableHead>Email</TableHead>
                       <TableHead>Role</TableHead>
+                      <TableHead>Card ID</TableHead>
                       <TableHead>Books Borrowed</TableHead>
                     </TableRow>
                   </TableHeader>
@@ -163,6 +163,7 @@ const ManagePage = () => {
                             {user.role.charAt(0).toUpperCase() + user.role.slice(1)}
                           </span>
                         </TableCell>
+                        <TableCell>{user.cardId || 'Not assigned'}</TableCell>
                         <TableCell>{user.borrowedBooks.length}</TableCell>
                       </TableRow>
                     ))}
@@ -184,6 +185,7 @@ const ManagePage = () => {
                     <TableRow>
                       <TableHead>Book</TableHead>
                       <TableHead>Borrower</TableHead>
+                      <TableHead>ID Card Number</TableHead>
                       <TableHead>Due Date</TableHead>
                       <TableHead className="text-right">Actions</TableHead>
                     </TableRow>
@@ -196,6 +198,7 @@ const ManagePage = () => {
                           <TableRow key={book.id}>
                             <TableCell className="font-medium">{book.title}</TableCell>
                             <TableCell>{borrower?.name || 'Unknown'}</TableCell>
+                            <TableCell>{book.borrowerCardId || 'Not recorded'}</TableCell>
                             <TableCell>
                               {book.dueDate ? new Date(book.dueDate).toLocaleDateString() : 'N/A'}
                             </TableCell>
@@ -212,7 +215,7 @@ const ManagePage = () => {
                       })
                     ) : (
                       <TableRow>
-                        <TableCell colSpan={4} className="text-center py-6 text-muted-foreground">
+                        <TableCell colSpan={5} className="text-center py-6 text-muted-foreground">
                           No books are currently checked out.
                         </TableCell>
                       </TableRow>
