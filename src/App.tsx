@@ -43,12 +43,12 @@ const App = () => (
               <div className="container mx-auto px-4 text-center text-sm text-muted-foreground">
                 &copy; {new Date().getFullYear()} College Library Management System
               </div>
-            </div>
-          </BrowserRouter>
-        </TooltipProvider>
-      </LibraryProvider>
-    </QueryClientProvider>
-  );
-};
+            </footer>
+          </div>
+        </BrowserRouter>
+      </TooltipProvider>
+    </LibraryProvider>
+  </QueryClientProvider>
+);
 
 export default App;
